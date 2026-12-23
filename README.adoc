@@ -1,4 +1,4 @@
-:version: 4.0.10.1
+:version: 4.0.11.1
 = Spring Boot Config JSON Schema Generator
 :toc:
 

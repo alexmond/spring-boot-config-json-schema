@@ -2364,7 +2364,6 @@
                 "compatible-boot-versions" : {
                   "type" : "array",
                   "description" : "Default accepted versions for the Spring Boot dependency. You can set {@code x} for the patch version if you don't want to specify a concrete value. Example: {@code 3.5.x}",
-                  "default" : "4.0.x",
                   "items" : {
                     "type" : "string"
                   }
@@ -2702,6 +2701,13 @@
                   "type" : "string",
                   "description" : "Comma separated list of bean names or class names for beans to never be refreshed or rebound.",
                   "default" : true
+                },
+                "never-reset-nested-types" : {
+                  "type" : "array",
+                  "description" : "Fully qualified class name prefixes of nested configuration properties values that should never be recursively reset when a bean is rebound. JDK and standard API types are always skipped; use this to additionally exclude library types whose object graphs are cyclic or hold internal state that must not be mutated. Each entry is matched against the fully qualified class name using a prefix comparison, so either a package or an individual class name can be supplied.",
+                  "items" : {
+                    "type" : "string"
+                  }
                 },
                 "on-restart" : {
                   "type" : "object",
@@ -3349,6 +3355,9 @@
                 "init-s-q-l" : {
                   "type" : "string"
                 },
+                "init-s-q-ls" : {
+                  "type" : "string"
+                },
                 "initial-size" : {
                   "type" : "integer"
                 },
@@ -3403,6 +3412,9 @@
                 "remove-abandoned-timeout" : {
                   "type" : "integer"
                 },
+                "rollback-on-abandon" : {
+                  "type" : "boolean"
+                },
                 "rollback-on-return" : {
                   "type" : "boolean"
                 },
@@ -3428,7 +3440,8 @@
                   "type" : "string"
                 },
                 "use-disposable-connection-facade" : {
-                  "type" : "boolean"
+                  "type" : "boolean",
+                  "deprecated" : true
                 },
                 "use-equals" : {
                   "type" : "boolean"
@@ -3437,7 +3450,8 @@
                   "type" : "boolean"
                 },
                 "use-statement-facade" : {
-                  "type" : "boolean"
+                  "type" : "boolean",
+                  "deprecated" : true
                 },
                 "username" : {
                   "type" : "string"
@@ -3490,56 +3504,6 @@
         "http" : {
           "type" : "object",
           "properties" : {
-            "clients" : {
-              "type" : "object",
-              "properties" : {
-                "connect-timeout" : {
-                  "type" : "string",
-                  "description" : "Default connect timeout for a client HTTP request."
-                },
-                "imperative" : {
-                  "type" : "object",
-                  "$anchor" : "org.springframework.boot.http.client.autoconfigure.imperative.ImperativeHttpClientsProperties",
-                  "properties" : {
-                    "factory" : {
-                      "type" : "string",
-                      "description" : "Default factory used for a client HTTP request.",
-                      "enum" : [ "HTTP_COMPONENTS", "http_components", "JETTY", "jetty", "REACTOR", "reactor", "JDK", "jdk", "SIMPLE", "simple" ]
-                    }
-                  }
-                },
-                "reactive" : {
-                  "type" : "object",
-                  "$anchor" : "org.springframework.boot.http.client.autoconfigure.reactive.ReactiveHttpClientsProperties",
-                  "properties" : {
-                    "connector" : {
-                      "type" : "string",
-                      "description" : "Default connector used for a client HTTP request.",
-                      "enum" : [ "REACTOR", "reactor", "JETTY", "jetty", "HTTP_COMPONENTS", "http_components", "JDK", "jdk" ]
-                    }
-                  }
-                },
-                "read-timeout" : {
-                  "type" : "string",
-                  "description" : "Default read timeout for a client HTTP request."
-                },
-                "redirects" : {
-                  "type" : "string",
-                  "description" : "Handling for HTTP redirects.",
-                  "enum" : [ "FOLLOW_WHEN_POSSIBLE", "follow_when_possible", "FOLLOW", "follow", "DONT_FOLLOW", "dont_follow" ]
-                },
-                "ssl" : {
-                  "type" : "object",
-                  "$anchor" : "org.springframework.boot.http.client.autoconfigure.HttpClientSettingsProperties:Ssl",
-                  "properties" : {
-                    "bundle" : {
-                      "type" : "string",
-                      "description" : "SSL bundle to use."
-                    }
-                  }
-                }
-              }
-            },
             "converters" : {
               "type" : "object",
               "$anchor" : "org.springframework.boot.http.converter.autoconfigure.HttpMessageConvertersProperties",
