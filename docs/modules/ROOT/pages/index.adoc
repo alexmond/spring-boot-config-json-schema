@@ -43,6 +43,19 @@ A good article on this subject: https://themightyprogrammer.dev/article/2ways-sp
 - Custom validation rules
 - Comprehensive property metadata
 
+== Spring Boot compatibility
+
+Each Spring Boot minor line has its own branch. The release version tracks the Spring Boot version it builds against: `4.2.1.1` builds on Spring Boot 4.2.1.
+
+[cols="1,1,1",options="header"]
+|===
+|Spring Boot |Branch |Release versions
+|4.2.x |`main` |`4.2.x.n`
+|4.1.x |`4.1` |`4.1.x.n`
+|4.0.x |`4.0` |`4.0.x.n`
+|3.5.x |`3.5` (end of life) |`3.5.x.n`
+|===
+
 == Prerequisites
 
 - Java 17 or higher

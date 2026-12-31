@@ -1,4 +1,4 @@
-:version: 4.1.3.1
+:version: 4.2.1.1
 = Spring Boot Config JSON Schema Generator
 :toc:
 
@@ -14,6 +14,19 @@ It simplifies the process of documenting and validating configuration by generat
 A good article on this subject: https://themightyprogrammer.dev/article/2ways-spring-configuration[Spring Boot Config Documentation, Two Ways With IntelliJ IDEA]
 
 📖 *Documentation:* https://www.alexmond.org/spring-boot-config-json-schema-starter/current/
+
+== Spring Boot compatibility
+
+Each Spring Boot minor line has its own branch. The release version tracks the Spring Boot version it builds against: `4.2.1.1` builds on Spring Boot 4.2.1.
+
+[cols="1,1,1",options="header"]
+|===
+|Spring Boot |Branch |Release versions
+|4.2.x |`main` |`4.2.x.n`
+|4.1.x |`4.1` |`4.1.x.n`
+|4.0.x |`4.0` |`4.0.x.n`
+|3.5.x |`3.5` (end of life) |`3.5.x.n`
+|===
 
 [[quick-start]]
 == Quick Start

@@ -40,10 +40,10 @@ This repo follows the shared Boot-starter standard (same as `spring-boot-actuato
 
 - **Version = `<boot-version>.<n>`**, e.g. `4.1.1.2` builds on Spring Boot 4.1.1. `<n>` starts at
   **1** and resets to 1 on each new Boot patch. All POMs move in lockstep. Tags have no `v` prefix.
-- **This branch is the Spring Boot 4.1 line** (parent `spring-boot-starter-parent` 4.1.3). The
+- **This branch is the Spring Boot 4.2 line** (parent `spring-boot-starter-parent` 4.2.1). The
   parent version in the root `pom.xml` is the source of truth.
 - **`main` is always the newest Boot line.** Older lines live on `<major>.<minor>` branches:
-  `4.0` (maintained) and `3.5` (end-of-life, terminal at Boot 3.5.16).
+  `4.1` and `4.0` (maintained) and `3.5` (end-of-life, terminal at Boot 3.5.16).
 - When `main` moves to a new Boot **minor**, cut the outgoing line to its own
   `<major>.<minor>` branch **first**, from the pre-bump head.
 - A fix that applies to every line goes to each branch, one PR each. Each branch keeps only its
@@ -101,7 +101,7 @@ Test config classes in `org.alexmond.sample.test.config` provide sample `@Config
 
 ## Tech Stack
 
-- Java 17, Spring Boot 4.1.x (currently 4.1.1 — see the parent in `pom.xml`), Jackson 3 (`tools.jackson` packages)
+- Java 17, Spring Boot 4.2.x (currently 4.2.1 — see the parent in `pom.xml`), Jackson 3 (`tools.jackson` packages)
 - Jackson formats: YAML, CBOR, XML
 - OpenAPI/Swagger annotations (`swagger-annotations-jakarta`)
 - Apache Commons Text for string operations
