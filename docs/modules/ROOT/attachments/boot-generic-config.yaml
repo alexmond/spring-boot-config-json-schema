@@ -2118,14 +2118,21 @@ properties:
             default: false
   spring:
     type: "object"
-    $anchor: "org.springframework.cloud.configuration.CompatibilityVerifierProperties"
     properties:
       cloud:
         type: "object"
         properties:
           compatibility-verifier:
             type: "object"
+            $anchor: "org.springframework.cloud.configuration.CompatibilityVerifierProperties"
             properties:
+              compatible-boot-versions:
+                type: "array"
+                description: "Default accepted versions for the Spring Boot dependency.\
+                  \ You can set {@code x} for the patch version if you don't want\
+                  \ to specify a concrete value. Example: {@code 3.5.x}"
+                items:
+                  type: "string"
               enabled:
                 type: "boolean"
                 description: "Enables creation of Spring Cloud compatibility verification."
